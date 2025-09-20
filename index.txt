@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patypa! - Générateur d'Histoires</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📚 Patypa!</h1>
+    <p>Créez votre propre histoire magique en quelques clics ✨</p>
+  </header>
+
+  <main>
+    <form id="storyForm">
+      <label for="name">Prénom du héros :</label>
+      <input type="text" id="name" name="name" placeholder="Ex: Kylian" required>
+
+      <label for="theme">Thème de l’histoire :</label>
+      <select id="theme" name="theme" required>
+        <option value="aventure">Aventure</option>
+        <option value="amitié">Amitié</option>
+        <option value="magie">Magie</option>
+        <option value="mystère">Mystère</option>
+      </select>
+
+      <label for="length">Longueur de l’histoire :</label>
+      <select id="length" name="length" required>
+        <option value="courte">Courte (5 min)</option>
+        <option value="moyenne">Moyenne (10 min)</option>
+        <option value="longue">Longue (20 min)</option>
+      </select>
+
+      <label for="price">Prix (en francs CFA) :</label>
+      <input type="number" id="price" name="price" min="4000" max="60000" step="500" placeholder="Ex: 5000" required>
+
+      <button type="submit">📖 Générer mon histoire</button>
+    </form>
+
+    <section id="payment">
+      <h2>💳 Paiement</h2>
+      <p>
+        Effectuez le paiement au numéro suivant :  
+        <strong>074010303</strong>
+      </p>
+      <p>
+        Les prix doivent être entre <strong>4 000 FCFA</strong> et <strong>60 000 FCFA</strong>.
+      </p>
+    </section>
+
+    <section id="storyResult" class="hidden">
+      <h2>Votre histoire générée ✨</h2>
+      <pre id="storyOutput"></pre>
+      <a id="downloadLink" href="#" download="mon_histoire.pdf">⬇️ Télécharger en PDF</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Patypa! - Tous droits réservés</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

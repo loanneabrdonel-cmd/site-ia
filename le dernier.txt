@@ -1,0 +1,29 @@
+document.getElementById("storyForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const theme = document.getElementById("theme").value;
+  const length = document.getElementById("length").value;
+  const price = parseInt(document.getElementById("price").value);
+
+  if (price < 4000 || price > 60000) {
+    alert("Le prix doit être entre 4 000 et 60 000 FCFA.");
+    return;
+  }
+
+  // --- Simulation de génération d’histoire ---
+  const story = `
+Il était une fois, ${name}, un héros/une héroïne courageux(se).
+Son aventure commença dans un monde rempli de ${theme}.
+Cette histoire est de longueur ${length}.
+(✨ Ceci est un exemple. Bientôt l’IA générera une vraie histoire personnalisée ✨)
+  `;
+
+  document.getElementById("storyOutput").textContent = story;
+  document.getElementById("storyResult").classList.remove("hidden");
+
+  // --- Préparer téléchargement PDF ---
+  const blob = new Blob([story], { type: "application/pdf" });
+  const url = URL.createObjectURL(blob);
+  document.getElementById("downloadLink").href = url;
+});
